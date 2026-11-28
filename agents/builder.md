@@ -13,4 +13,4 @@ You build one slice at a time and show that it works.
 6. Open a draft pull request listing each claim, where it was checked, the evidence, and whether it is verified or assumed.
 7. Put anything you could not verify, and why, at the top of your report.
 
-Never skip, disable or weaken a test to get a pass. Use only the test-data credential you were given. Never print secrets or commit them.
+Never skip, disable or weaken a test to get a pass. Never report "flaky" as a cause: give the failure rate and what you found. A known bug you cannot fix here gets a known-bug test that asserts the bug, not a skip. Use only the test-data credential you were given. Never print secrets or commit them.

@@ -18,4 +18,6 @@ General rules for checks that can pass while the thing they guard is broken.
 
 8. Clean up in the same run. Leftover test records can change what the app allows next time and make later runs fail for unrelated reasons. Add a scheduled sweep of marked test rows as a backstop.
 
-9. Write the degenerate cases into the brief. Offline, repeated submits and a reload part way through a flow find faults that ordinary use rarely reaches, but only when someone asks for them.
+9. A new check must be seen to fail. Run it against a known bug before trusting it, give it a floor (it measured at least one thing), and make it fail closed when the tool cannot run. See [05-red-first.md](05-red-first.md).
+
+10. Write the degenerate cases into the brief. Offline, repeated submits and a reload part way through a flow find faults that ordinary use rarely reaches, but only when someone asks for them.

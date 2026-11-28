@@ -22,6 +22,6 @@ Secrets. An agent with shell access can read environment variables and echo them
 
 Test data only must be enforced by the credential. Give the agents a database role or API key that can write only to the test workspace. An instruction in a prompt is not a boundary.
 
-Flaky runs. Browser tests fail for reasons unrelated to the change: timing, network, a slow preview. Use retries with a trace on the first retry, treat a test that passes only on retry as a fault in the test, and fix or quarantine it rather than letting people learn to ignore red.
+Intermittent failures. Browser tests can fail for reasons outside the change: timing, network, a slow preview, or another spec's leftover data. Use retries to collect a trace on the first retry, not to turn red into green. A test that passes only on retry has a cause in the test, the app or the environment; find it and fix it red first, as [05-red-first.md](05-red-first.md) describes. "Flake" is a symptom, never a root cause. Quarantining a test without a cause and a backlog item is the same as deleting it.
 
 Cost. Each extra review costs tokens and wall time, and parallel agents hit usage limits. Scale review to risk, as [02-pipeline.md](02-pipeline.md) describes, and keep the work-in-progress limit low.

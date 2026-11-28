@@ -31,7 +31,7 @@ A useful brief says what changed in a paragraph, then gives numbered steps, each
 
 ## The report
 
-PASS or FAIL per step, the numbers measured, screenshot names, and anything it could not check with the reason (for example, "WebKit not installed, so Safari is untested"). Expect some flakiness in browser runs: retry a failure once with a trace before reporting it, and report a test that passes only on retry as flaky rather than as a pass.
+PASS or FAIL per step, the numbers measured, screenshot names, and anything it could not check with the reason (for example, "WebKit not installed, so Safari is untested"). Expect some flakiness in browser runs: retry a failure once with a trace before reporting it, and report a test that passes only on retry as an intermittent failure, with its rate and what the trace shows, rather than as a pass. It needs a cause and a fix (see [05-red-first.md](05-red-first.md)).
 
 ## Points to hold to
 
