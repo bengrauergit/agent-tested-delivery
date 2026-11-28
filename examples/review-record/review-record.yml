@@ -1,0 +1,46 @@
+# Copy to .github/workflows/review-record.yml, and copy check-review-record.mjs and risk-paths.json
+# to .github/review-record/. Then make "review-record" a required status check under branch protection.
+name: review-record
+
+on:
+  pull_request:
+    # "edited" reruns the check when the Reviews table in the description changes.
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  review-record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Pin third-party actions to a full commit sha in your copy; a tag can be moved.
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Check the review record
+        env:
+          # Pass the description through the environment, never by ${{ }} inside the script:
+          # it is text anyone who can edit the PR controls.
+          PR_BODY: ${{ github.event.pull_request.body }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          dir=.github/review-record
+          # Run the script and rules from the base branch, so a pull request cannot loosen its own check.
+          # The first pull request that adds them has no base copy; it falls back to its own, with a warning.
+          for f in check-review-record.mjs risk-paths.json; do
+            if git cat-file -e "$BASE_SHA:$dir/$f" 2>/dev/null; then
+              git show "$BASE_SHA:$dir/$f" > "$RUNNER_TEMP/$f"
+            else
+              echo "::warning::$dir/$f is not on the base branch; using this pull request's copy"
+              cp "$dir/$f" "$RUNNER_TEMP/$f"
+            fi
+          done
+          # --no-renames lists both sides of a move, so renaming a migration still counts as touching one.
+          git diff --name-only --no-renames "$BASE_SHA...$HEAD_SHA" > "$RUNNER_TEMP/changed.txt"
+          node "$RUNNER_TEMP/check-review-record.mjs" --config "$RUNNER_TEMP/risk-paths.json" --changed "$RUNNER_TEMP/changed.txt"

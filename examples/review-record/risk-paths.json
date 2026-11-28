@@ -1,0 +1,32 @@
+{
+  "classes": ["cosmetic", "ordinary", "data-access"],
+  "default": "ordinary",
+  "rules": [
+    {
+      "class": "data-access",
+      "why": "Changes to CI, branch rules or these review rules can switch the other checks off.",
+      "paths": [".github/**"]
+    },
+    {
+      "class": "data-access",
+      "why": "Schema, access rules, auth and payments.",
+      "paths": ["**/migrations/**", "**/*.sql", "**/auth/**", "**/policies/**", "**/payments/**", "**/middleware.*"]
+    },
+    {
+      "class": "ordinary",
+      "why": "Agent instructions change how every later change is built and reviewed, so they are not cosmetic.",
+      "paths": ["CLAUDE.md", "**/CLAUDE.md", ".claude/**", "agents/**"]
+    },
+    {
+      "class": "cosmetic",
+      "why": "Copy and styles.",
+      "paths": ["**/*.md", "**/*.css", "docs/**"]
+    }
+  ],
+  "required": {
+    "cosmetic": ["code-reviewer"],
+    "ordinary": ["code-reviewer", "browser-tester", "devils-advocate"],
+    "data-access": ["devils-advocate-plan", "code-reviewer", "security-reviewer", "browser-tester", "devils-advocate"]
+  },
+  "passing": ["APPROVE", "PASS", "GO", "GO WITH CUTS", "SHIP"]
+}
