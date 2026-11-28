@@ -19,6 +19,13 @@ Every review costs tokens and time, so match it to what could go wrong.
 - Bug fixes and ordinary features: add the browser tester on the changed flow, and a devil's advocate pass before ship.
 - Anything touching data, access rules, auth, payments or the schema: all of the above, plus the security reviewer, plus a devil's advocate review of the plan before code starts. Not skippable.
 
+This only holds if something checks it. The [review-record check](../examples/review-record/README.md) makes it a required status check:
+- It reads a Reviews table in the pull request description.
+- It works out the minimum risk class from the changed paths.
+- It fails if a required review is missing, blocking, or recorded at a commit that is no longer the head.
+
+It checks the record, not the review, so a row is still a claim. But a stale approval or a risk class set too low turns the check red instead of slipping through.
+
 When the devil's advocate runs, run it as its own agent; a builder reviewing its own plan does not count. Ask one agent per question rather than convening a panel.
 
 ## What ships without the owner
@@ -27,7 +34,7 @@ Small, reversible changes (copy, bug fixes, UI work within agreed rules) ship on
 
 ## Evidence in the pull request
 
-Each pull request description lists its claims, where each was checked (unit test, local production build, preview, production) and the evidence: a test result, a screenshot name, a query result. Each claim is marked verified or assumed. Anything not tested is listed as untested.
+Each pull request description lists its claims, where each was checked (unit test, local production build, preview, production) and the evidence: a test result, a screenshot name, a query result. Each claim is marked verified or assumed. Anything not tested is listed as untested. The description ends with the Reviews table: each reviewer, its verdict, and the head sha it reviewed. [templates/pull_request_template.md](../templates/pull_request_template.md) has the layout.
 
 ## Cadence
 

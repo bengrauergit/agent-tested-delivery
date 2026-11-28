@@ -24,6 +24,7 @@
   - Bug fixes and ordinary features: add the browser tester on the changed flow and a devil's advocate pass before ship.
   - Data, access rules, auth, payments or schema: add the security reviewer and a devil's advocate review of the plan before code starts. Not skippable.
 - Run the devil's advocate as its own spawned agent; a self-review does not count.
+- Each pull request description ends with a Reviews table: `Risk:` and one row per review with the reviewer, the verdict and the head sha it reviewed. A push makes every earlier row stale, so re-run the reviews and add new rows. The `review-record` check enforces this.
 - Small, reversible items ship once they pass review. Anything that changes a product rule, a privacy rule, the schema, a running cost or a dependency goes to the owner first, as one question with options and a recommendation.
 
 ## Testing

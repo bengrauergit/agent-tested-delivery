@@ -18,7 +18,7 @@ After a merge, the main session reads production errors for the changed area. [d
 
 ## Enforcement and risks
 
-Only some of this is mechanical. Branch protection with required CI status checks (unit tests, type check, build, and Playwright specs committed to the repo and run against the preview) is what actually stops a merge. A database role that can write only test data is what actually keeps agents off real data. Everything else is advisory: an agent's APPROVE or PASS is a claim in a comment, not a status check, and an agent told "test data only" can still be wrong unless the credentials it holds enforce it.
+Only some of this is mechanical. Branch protection with required CI status checks (unit tests, type check, build, and Playwright specs committed to the repo and run against the preview) is what actually stops a merge. A database role that can write only test data is what actually keeps agents off real data. Everything else is advisory: an agent's APPROVE or PASS is a claim in a comment, not a status check (the review-record check makes missing or stale claims fail, but cannot show a review really ran), and an agent told "test data only" can still be wrong unless the credentials it holds enforce it.
 
 The main risks: the reviewers run on the same model with similar prompts, so their mistakes correlate and they can wave through what the builder got wrong; agents with shell access read pull request text, code comments and fetched pages, any of which can carry prompt injection; secrets in environment variables can be echoed into logs or comments; browser runs are flaky; and every extra review costs tokens and time. [docs/06-limits.md](docs/06-limits.md) covers these in more detail.
 
@@ -28,7 +28,8 @@ The main risks: the reviewers run on the same model with similar prompts, so the
 - `docs/06-limits.md`: what the checks miss and the risks of the setup itself.
 - `docs/07-lessons.md`: general rules for keeping checks honest.
 - `agents/`: agent definitions for `.claude/agents/`.
-- `templates/`: starting `CLAUDE.md` and `BACKLOG.md` files.
+- `templates/`: starting `CLAUDE.md`, `BACKLOG.md` and pull request template files.
+- `examples/review-record/`: a CI check, with no dependencies, that requires the reviews a change's risk calls for, each recorded at the current head commit.
 - `examples/playwright/`: Playwright specs for an event golden, a layout check and an access check.
 
 ## Setting it up
@@ -39,8 +40,9 @@ The main risks: the reviewers run on the same model with similar prompts, so the
 4. Store test passwords and that credential in your CI secret store and a local env file that is never committed.
 5. Turn on your hosting provider's preview deploys for pull requests.
 6. Adapt `examples/playwright/` to your app, commit the specs, and run them in CI against the preview URL.
-7. Turn on branch protection that requires those CI checks to pass before merge.
-8. Start a second Claude Code session as the browser tester (see `docs/03-browser-tester.md`), then ask the main session to take the top backlog item through the pipeline.
+7. Copy `templates/pull_request_template.md` to `.github/`, and set up `examples/review-record/` so the reviews a change's risk requires are a CI check too.
+8. Turn on branch protection that requires those CI checks to pass before merge.
+9. Start a second Claude Code session as the browser tester (see `docs/03-browser-tester.md`), then ask the main session to take the top backlog item through the pipeline.
 
 ## Roles
 
