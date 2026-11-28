@@ -30,6 +30,9 @@
 
 - Don't ask the owner to test. State what is untested and why.
 - Red first: a bug fix ships with a test that failed before the fix. Feature acceptance criteria become tests in the same pull request.
+- "Flake" is never a root cause. An intermittent failure gets a failure rate, a cause and a red-first fix. Retries collect traces; they do not make red green.
+- A known bug that cannot be fixed in this pull request gets a test that asserts the bug is still there, named "known bug: ..." and linked to its backlog item. Never `skip`, and never a generic expected-to-fail marker such as `it.fails`, which passes on any error.
+- A new check, spec or harness is shown failing against a known bug before it is trusted, asserts that it did some work, and fails closed if it cannot run.
 - Agents use only the test accounts, the test workspace (test records carry the prefix [`test-`]) and the test-data database credential. Anything touching real users' data, and every schema change, goes to the owner for approval before it runs.
 - After each merge, check production errors for the changed area. On a regular cadence, check the failure counts for [your riskiest flows].
 

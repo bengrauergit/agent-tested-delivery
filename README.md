@@ -24,7 +24,7 @@ The main risks: the reviewers run on the same model with similar prompts, so the
 
 ## Repo map
 
-- `docs/01-checks.md` to `docs/05-red-first.md`: the checks, the pipeline, the browser tester, event goldens, red-first tests.
+- `docs/01-checks.md` to `docs/05-red-first.md`: the checks, the pipeline, the browser tester, event goldens, and red-first tests (including intermittent failures and known bugs).
 - `docs/06-limits.md`: what the checks miss and the risks of the setup itself.
 - `docs/07-lessons.md`: general rules for keeping checks honest.
 - `agents/`: agent definitions for `.claude/agents/`.
